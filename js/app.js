@@ -69,7 +69,7 @@ function renderSidebar() {
     groupButtonMarkup(g, MODELS.filter(m => m.group === g.id).length, state.lib.group === g.id)
   ).join("");
 
-  const featured = ["overall", "fluid", "conveyor", "board", "spring", "magnetic", "singlerod", "projectile"];
+  const featured = ["overall", "fluid", "conveyor", "board", "spring", "magnetic", "singlerod", "projectile", "boat", "bullet", "arc"];
   $("#side-featured").innerHTML = featured.map(id => {
     const m = MODEL_BY_ID[id];
     if (!m) return "";
@@ -160,14 +160,17 @@ function renderLibrary() {
 
 /* ================= 模型详情 ================= */
 function figureHtml(m) {
-  if (!m.anim || typeof Anim === "undefined") return "";
+  const isAnim = !!m.anim && typeof Anim !== "undefined";
+  const body = isAnim
+    ? Anim.render(m.anim)
+    : `<img class="model-img" src="img/figures/${esc(m.id)}.svg" alt="${esc(m.name)}示意图" loading="lazy">`;
   return `<figure class="model-figure">
     <div class="mf-head">
-      <span class="mf-tag">动图演示</span>
+      <span class="mf-tag">${isAnim ? "动图演示" : "模型示意图"}</span>
       <span class="mf-title">${esc(m.name)}</span>
-      <button type="button" class="mf-replay" data-anim-replay="${m.anim}">↻ 重播</button>
+      ${isAnim ? `<button type="button" class="mf-replay" data-anim-replay="${m.anim}">↻ 重播</button>` : ""}
     </div>
-    <div class="mf-anim">${Anim.render(m.anim)}</div>
+    <div class="mf-anim">${body}</div>
   </figure>`;
 }
 
@@ -328,6 +331,7 @@ function renderPracticeCard() {
       <span class="tag lv">${esc(m.example.level)}</span>
       <span class="bk-concept">关联模型：${esc(m.name)}</span>
     </div>
+    ${figureHtml(m)}
     <div class="ex-q">${nl2br(m.example.q)}</div>
     <div class="ex-kps">用到知识点：${m.knowledge.map(k => esc(k.name)).join(" / ")}</div>
     <div class="ex-actions">

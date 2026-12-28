@@ -5,7 +5,7 @@ const GROUPS = [
     short: "力",
     color: "#C8372D",
     desc: "受力、运动过程、临界与连接体",
-    models: MODELS_MECHANICS
+    models: MODELS_MECHANICS.concat(MODELS_MECHANICS_EXTRA)
   },
   {
     id: "energy",
@@ -13,7 +13,7 @@ const GROUPS = [
     short: "能",
     color: "#D97706",
     desc: "功、能、动量与守恒",
-    models: MODELS_ENERGY
+    models: MODELS_ENERGY.concat(MODELS_ENERGY_EXTRA)
   },
   {
     id: "electric",
@@ -28,16 +28,24 @@ const GROUPS = [
     name: "磁场与电磁感应",
     short: "磁",
     color: "#7C3AED",
-    desc: "带电粒子、单杆双杆与变压器",
-    models: MODELS_MAGNETIC
+    desc: "带电粒子、单杆双杆、交流与变压器",
+    models: MODELS_MAGNETIC.concat(MODELS_MAGNETIC_EXTRA)
+  },
+  {
+    id: "vibration",
+    name: "机械振动与波",
+    short: "波",
+    color: "#DB2777",
+    desc: "简谐运动、单摆与机械波",
+    models: MODELS_VIBRATION
   },
   {
     id: "thermal",
     name: "热光近代",
     short: "热",
     color: "#0F8B8D",
-    desc: "气体、折射、光电效应与能级",
-    models: MODELS_THERMAL
+    desc: "热力学、气体、光学与近代物理",
+    models: MODELS_THERMAL.concat(MODELS_THERMAL_EXTRA)
   },
   {
     id: "experiment",

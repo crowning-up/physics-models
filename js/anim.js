@@ -152,17 +152,20 @@ const Anim = (() => {
   `);
 
   fns.projectile = () => wrap("projectile", "平抛运动动图", `
-    <line x1="70" y1="292" x2="575" y2="292" stroke="#D8D1CE" stroke-width="3"/>
-    <path d="M 120 265 Q 350 10 560 285" fill="none" stroke="#E3D6D2" stroke-width="2" stroke-dasharray="6 7"/>
-    ${arrow("projectile", 120, 265, 205, 265, "red", 2.4)}
-    ${txt(206, 268, "v₀", 13, "red", "start", 700)}
+    <line x1="60" y1="300" x2="590" y2="300" stroke="#D8D1CE" stroke-width="3"/>
+    <rect x="82" y="111" width="88" height="11" rx="5" fill="#F2EDEA" stroke="${C.gray}" stroke-width="1.6"/>
+    <line x1="70" y1="100" x2="70" y2="300" stroke="${C.ink}" stroke-width="2" marker-start="url(#ar-projectile-ink)" marker-end="url(#ar-projectile-ink)"/>
+    ${txt(48, 205, "h", 18, "ink", "middle", 800)}
+    <path d="M 140 100 Q 340 100 540 300" fill="none" stroke="#E3D6D2" stroke-width="2" stroke-dasharray="6 7"/>
+    ${arrow("projectile", 155, 100, 232, 100, "red", 2.4)}
+    ${txt(236, 104, "v₀", 13, "red", "start", 700)}
     <g>
       <circle r="11" fill="${C.red}" opacity=".92"/>
-      <animateMotion path="M 120 265 Q 350 10 560 285" dur="2.5s" repeatCount="indefinite"/>
+      <animateMotion path="M 140 100 Q 340 100 540 300" dur="2.5s" repeatCount="indefinite"/>
     </g>
-    ${txt(360, 62, "水平：匀速", 12, "gray", "middle")}
-    ${txt(360, 82, "竖直：自由落体", 12, "gray", "middle")}
-    ${txt(320, 320, "时间由高度决定：t=√(2h/g)", 12, "ink", "middle")}
+    ${txt(390, 48, "水平：匀速", 12, "gray", "middle")}
+    ${txt(390, 70, "竖直：自由落体", 12, "gray", "middle")}
+    ${txt(320, 324, "时间由高度决定：t=√(2h/g)", 12, "ink", "middle")}
   `);
 
   fns.circular = () => wrap("circular", "圆周运动动图", `
