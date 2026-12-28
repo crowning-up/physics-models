@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 赋能高中物理模型 · 模型库 · 知识点 · 典型例题 · AI 一步步带做</title>
+<meta name="description" content="高中物理常见模型库：每个模型配有识别信号、知识点、分析步骤、典型例题和 AI 一步步辅导。覆盖力学、能量动量、电场电路、磁场感应、热光近代和实验图像。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">模</div>
+    <div class="brand-text">
+      <strong>AI 赋能 · 高中物理模型</strong>
+      <span>模型识别 · 知识点 · 分析步骤 · 典型例题 · AI 一步步带做</span>
+    </div>
+  </div>
+
+  <nav class="steps" aria-label="页面流程">
+    <button class="step active" data-view="library" data-step="1">
+      <b>01</b><span>模型库<small>按力学 / 能量 / 电磁等分类</small></span>
+    </button>
+    <button class="step" data-view="methods" data-step="2">
+      <b>02</b><span>知识方法<small>受力、过程、动量、场</small></span>
+    </button>
+    <button class="step" data-view="practice" data-step="3">
+      <b>03</b><span>随机抽题<small>抽模型例题 · AI 带着做</small></span>
+    </button>
+  </nav>
+
+  <button class="btn ghost ai-toggle" id="open-assistant">AI 小助手</button>
+</header>
+
+<main class="workspace">
+
+  <!-- ================= 左侧 ================= -->
+  <aside class="sidebar">
+    <div class="side-sec">
+      <h3>模型分类</h3>
+      <div class="group-list" id="group-list"></div>
+    </div>
+
+    <div class="side-sec grow">
+      <h3>高频模型（点击进入）</h3>
+      <div class="mini-list" id="side-featured"></div>
+    </div>
+
+    <div class="side-sec">
+      <h3>怎么学</h3>
+      <p class="hint">点开一个模型，先看「识别信号」和「分析步骤」，再看知识点；例题里可以点「AI 一步步带我」，先确认知识点，再自己说思路。</p>
+    </div>
+  </aside>
+
+  <!-- ================= 中间主视图 ================= -->
+  <section class="stage">
+
+    <!-- 视图 1：模型库 -->
+    <div class="view active" id="view-library">
+      <div class="stage-toolbar">
+        <div class="tb-title">
+          <h2>模型库</h2>
+          <p>先认模型，再找知识点。每个模型都按“识别信号 → 分析步骤 → 知识点 → 典型例题”整理，重点模型配有动图。</p>
+        </div>
+        <div class="tb-tools">
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="model-search" type="search" placeholder="搜模型 / 知识点，如：流体、整体法、传送带…" autocomplete="off">
+          </div>
+          <label class="switch"><input type="checkbox" id="anim-only"> 只看动图</label>
+        </div>
+      </div>
+      <div class="library-scroll" id="library-root"></div>
+    </div>
+
+    <!-- 视图 2：知识方法 -->
+    <div class="view" id="view-methods">
+      <div class="stage-toolbar">
+        <div class="tb-title">
+          <h2>知识方法</h2>
+          <p>把一类题的做法拎出来：先判断什么、再列什么、最后检查什么。</p>
+        </div>
+      </div>
+      <div class="method-scroll">
+        <div class="method-grid" id="method-list"></div>
+      </div>
+    </div>
+
+    <!-- 视图 3：随机抽题 -->
+    <div class="view" id="view-practice">
+      <div class="stage-toolbar">
+        <div class="tb-title">
+          <h2>随机抽题</h2>
+          <p>从 <b id="practice-count">0</b> 个模型例题中随机抽一道。抽到不会的，先看模型知识点，再让 AI 一步步带着做。</p>
+        </div>
+        <div class="tb-tools">
+          <div class="rel-filter" id="practice-filter"><span>范围：</span></div>
+          <button class="btn primary" id="practice-draw">🎲 随机抽题</button>
+        </div>
+      </div>
+      <div class="bank-scroll">
+        <div class="bank-empty" id="practice-empty">点击右上角「🎲 随机抽题」开始。抽到的题会标明对应模型，可以查看答案解析，也可以让 AI 一步步带做。</div>
+        <div class="bank-card" id="practice-card" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 右侧 AI 小助手 ================= -->
+  <aside class="assistant" id="assistant">
+    <header class="ai-head">
+      <div class="ai-avatar">AI</div>
+      <div class="ai-title">
+        <b>AI 物理模型小助手</b>
+        <span id="ai-status">本地知识库 · 模型问答 · 一步步辅导</span>
+      </div>
+      <button class="icon-btn" id="ai-settings" title="设置在线模型">⚙</button>
+      <button class="icon-btn mobile-only" id="ai-close" title="收起">✕</button>
+    </header>
+
+    <div class="ai-ctx" id="ai-ctx" hidden></div>
+    <div class="tutor-bar" id="tutor-bar" hidden></div>
+
+    <div class="ai-log" id="ai-log" aria-live="polite"></div>
+
+    <div class="ai-suggest" id="ai-suggest">
+      <button data-q="整体法什么时候能用？">整体法什么时候用</button>
+      <button data-q="流体模型怎么求冲击力？">流体模型怎么分析</button>
+      <button data-q="传送带模型怎么分析？">传送带模型</button>
+      <button data-q="带电粒子在磁场中怎么找圆心？">磁场圆周运动</button>
+    </div>
+
+    <form class="ai-input" id="ai-form">
+      <textarea id="ai-text" rows="1" placeholder="问模型、发题目、贴错题…（Enter 发送）" title="Enter 发送，Shift+Enter 换行"></textarea>
+      <button type="submit" class="send" aria-label="发送">➤</button>
+    </form>
+    <div class="ai-foot">
+      <span>回答依据人教版高中物理教材整理</span>
+      <button id="ai-clear" class="link">清空对话</button>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= 模型详情弹窗 ================= -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" id="modal-panel">
+    <header class="modal-head">
+      <div class="mh-left">
+        <span class="mh-badge" id="mh-badge">力</span>
+        <div>
+          <h2 id="mh-title">模型</h2>
+          <p id="mh-one"></p>
+        </div>
+      </div>
+      <button class="icon-btn" data-close title="关闭">✕</button>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="model">模型解读</button>
+      <button class="tab" data-tab="kps">知识点</button>
+      <button class="tab" data-tab="example">典型例题</button>
+      <button class="tab" data-tab="pitfalls">常见误区</button>
+      <button class="tab" data-tab="related">关联模型</button>
+    </nav>
+    <div class="tab-body" id="tab-body"></div>
+    <footer class="modal-foot">
+      <button class="btn primary" id="explain-model">AI 讲解这个模型</button>
+      <button class="btn ghost" id="open-example">直接做例题</button>
+      <span class="mfoot-hint" id="mfoot-hint"></span>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= 设置弹窗 ================= -->
+<div class="modal small" id="settings-modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <header class="modal-head">
+      <div class="mh-left"><span class="mh-badge">⚙</span><div><h2>AI 小助手设置</h2><p>默认离线使用；填写后可调用在线大模型获得更自由的回答</p></div></div>
+      <button class="icon-btn" data-close>✕</button>
+    </header>
+    <div class="tab-body settings-body">
+      <label>接口地址（OpenAI 兼容）<input id="cfg-base" placeholder="https://api.deepseek.com"></label>
+      <label>模型名称<input id="cfg-model" placeholder="deepseek-chat"></label>
+      <label>API Key<input id="cfg-key" type="password" placeholder="sk-...（仅保存在本机浏览器）"></label>
+      <p class="hint">留空 API Key 即使用内置离线知识库。Key 只存在浏览器 localStorage 中，不会上传到本页以外的位置。</p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn primary" id="cfg-save">保存</button>
+      <button class="btn ghost" id="cfg-clear">清除</button>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-mechanics.js"></script>
+<script src="js/data-energy.js"></script>
+<script src="js/data-electric.js"></script>
+<script src="js/data-magnetic.js"></script>
+<script src="js/data-thermal.js"></script>
+<script src="js/data-experiment.js"></script>
+<script src="js/methods.js"></script>
+<script src="js/models.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
